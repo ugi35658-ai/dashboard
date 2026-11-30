@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex, nofollow" />
+<title>운영 현황판 · 채널 & 콘텐츠</title>
+<style>
+  :root{
+    --bg:#f4f6fa;
+    --bg2:#ffffff;
+    --ink:#151a23;
+    --ink2:#4b5565;
+    --ink3:#7b8598;
+    --line:#e5e9f1;
+    --brand:#3b5bfd;
+    --brand-soft:#eef1ff;
+    --green:#0f9d63;
+    --green-soft:#e8f8f0;
+    --amber:#b7791f;
+    --amber-soft:#fdf4e3;
+    --red:#d64545;
+    --red-soft:#fdeced;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px -12px rgba(16,24,40,.18);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1117;
+      --bg2:#161b23;
+      --ink:#eef1f6;
+      --ink2:#a9b2c1;
+      --ink3:#7d8798;
+      --line:#242b36;
+      --brand:#7d92ff;
+      --brand-soft:#1d2540;
+      --green:#3ecf8e;
+      --green-soft:#14301f;
+      --amber:#e2b04a;
+      --amber-soft:#2e2413;
+      --red:#ff7b7b;
+      --red-soft:#2f1719;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 28px -16px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:15px;
+    line-height:1.55;
+    -webkit-text-size-adjust:100%;
+    letter-spacing:-.01em;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+
+  /* ── header ── */
+  header{
+    background:linear-gradient(135deg,#3b5bfd 0%,#6d4bff 52%,#a34bff 100%);
+    color:#fff;
+    padding:26px 16px 54px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";position:absolute;inset:auto -60px -120px auto;width:320px;height:320px;
+    background:radial-gradient(circle,rgba(255,255,255,.28),transparent 62%);pointer-events:none;
+  }
+  .head-in{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+  .kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.78;margin:0 0 8px}
+  h1{margin:0;font-size:clamp(23px,5.4vw,32px);line-height:1.22;font-weight:800;letter-spacing:-.03em}
+  .sub{margin:9px 0 0;font-size:14px;opacity:.9}
+  .stamp{
+    display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:6px 12px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);
+    border-radius:999px;font-size:12.5px;font-weight:600;backdrop-filter:blur(6px);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:#6ef2b4;box-shadow:0 0 0 3px rgba(110,242,180,.25)}
+
+  /* ── summary cards ── */
+  .cards{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+    margin-top:-36px;position:relative;z-index:2;
+  }
+  @media (max-width:860px){ .cards{grid-template-columns:repeat(2,1fr)} }
+  .card{
+    background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 16px 15px;box-shadow:var(--shadow);
+  }
+  .card .label{font-size:12.5px;color:var(--ink3);font-weight:600;letter-spacing:.01em}
+  .card .value{font-size:clamp(21px,5vw,27px);font-weight:800;letter-spacing:-.03em;margin-top:5px;line-height:1.15}
+  .card .value small{font-size:13px;font-weight:700;color:var(--ink3);margin-left:3px;letter-spacing:0}
+  .card .note{font-size:12.5px;color:var(--ink2);margin-top:6px}
+  .value.ok{color:var(--green)} .value.wait{color:var(--amber)} .value.info{color:var(--brand)}
+
+  /* ── tabs ── */
+  .tabs{
+    position:sticky;top:0;z-index:20;margin:22px -16px 18px;padding:10px 16px;
+    background:color-mix(in srgb,var(--bg) 86%,transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+    display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--bg2);color:var(--ink2);
+    font:inherit;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;
+    transition:.16s;white-space:nowrap;
+  }
+  .tab .n{font-size:11.5px;font-weight:700;opacity:.66;margin-left:4px}
+  .tab:hover{border-color:var(--brand);color:var(--brand)}
+  .tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px -8px var(--brand)}
+  .tab[aria-selected="true"] .n{opacity:.85}
+
+  /* ── panel ── */
+  .panel{display:none}
+  .panel.on{display:block;animation:fade .22s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec{margin:26px 0 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 12px}
+  h2{font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:8px}
+  h2 .bar{width:4px;height:16px;border-radius:2px;background:var(--brand)}
+  .sec-head .hint{font-size:12.5px;color:var(--ink3);font-weight:600}
+
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:760px){ .g3{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:520px){ .g2,.g3{grid-template-columns:1fr} }
+
+  /* ── channel cards ── */
+  .ch{
+    background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:15px;
+    display:flex;gap:12px;align-items:flex-start;transition:.16s;box-shadow:var(--shadow);
+  }
+  .ch:hover{transform:translateY(-2px);border-color:var(--brand);box-shadow:0 12px 26px -16px rgba(59,91,253,.55)}
+  .ico{
+    flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+    font-size:14px;font-weight:800;color:#fff;letter-spacing:-.04em;
+  }
+  .ch .name{font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:6px}
+  .ch .name .arw{color:var(--ink3);font-weight:700;font-size:12px}
+  .ch .role{font-size:12.5px;color:var(--ink2);margin-top:2px}
+  .ch .url{font-size:11.5px;color:var(--ink3);margin-top:6px;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .c-naver{background:#03c75a}.c-tistory{background:#ff5a1f}.c-yt{background:#ff0033}
+  .c-ig{background:linear-gradient(135deg,#f9ce34,#ee2a7b 55%,#6228d7)}.c-th{background:#111}.c-clip{background:linear-gradient(135deg,#00de5a,#00c2ff)}
+
+  /* ── content list ── */
+  .list{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .row{display:flex;gap:12px;align-items:center;padding:13px 15px;border-top:1px solid var(--line)}
+  .row:first-child{border-top:0}
+  .row:hover{background:color-mix(in srgb,var(--brand) 5%,transparent)}
+  .date{
+    flex:0 0 44px;text-align:center;font-size:11px;font-weight:700;color:var(--ink3);line-height:1.25;
+    border-radius:9px;background:var(--bg);padding:5px 0;border:1px solid var(--line);
+  }
+  .date b{display:block;font-size:14.5px;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+  .row .body{flex:1;min-width:0}
+  .row .title{font-weight:700;font-size:14px;letter-spacing:-.01em}
+  .row .meta{font-size:11.5px;color:var(--ink3);margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+    padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);
+    transition:.14s;
+  }
+  .chip:hover{border-color:currentColor;transform:translateY(-1px)}
+  .chip .k{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .chip.naver{color:#039c47}.chip.clip{color:#00a86b}.chip.yt{color:#e00030}
+  .chip.ig{color:#c0298f}.chip.th{color:var(--ink)}.chip.blog{color:#03a651}
+
+  /* ── status panels ── */
+  .panelbox{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .panelbox h3{margin:0 0 3px;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .panelbox .hint{font-size:12px;color:var(--ink3);margin:0 0 13px}
+  .badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.01em}
+  .b-wait{background:var(--amber-soft);color:var(--amber)}
+  .b-ok{background:var(--green-soft);color:var(--green)}
+  .b-off{background:var(--red-soft);color:var(--red)}
+  .b-info{background:var(--brand-soft);color:var(--brand)}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:13px}
+  .kv:first-of-type{border-top:0}
+  .kv .k{color:var(--ink2)}
+  .kv .v{font-weight:700;text-align:right;white-space:nowrap}
+  .kv .v small{display:block;font-weight:600;font-size:11.5px;color:var(--ink3)}
+
+  .prog{margin:12px 0 2px}
+  .prog .top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+  .track{height:8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#3b5bfd,#7d92ff)}
+  .fill.g{background:linear-gradient(90deg,#0f9d63,#3ecf8e)}
+
+  /* ── routines ── */
+  .rt{display:flex;gap:12px;align-items:flex-start;padding:12px 15px;border-top:1px solid var(--line)}
+  .rt:first-child{border-top:0}
+  .time{
+    flex:0 0 52px;font-size:12.5px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;
+    background:var(--brand-soft);border-radius:8px;text-align:center;padding:5px 0;
+  }
+  .time.off{color:var(--ink3);background:var(--bg);border:1px solid var(--line)}
+  .rt .t{font-weight:700;font-size:13.5px}
+  .rt .d{font-size:11.8px;color:var(--ink3);margin-top:1px}
+
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:11.8px;color:var(--ink3);text-align:center;line-height:1.7}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <p class="kicker">Channel &amp; Content Board</p>
+    <h1>운영 현황판</h1>
+    <p class="sub">블로그 · 티스토리 · 쇼츠 · 스레드 — 채널 6곳과 오늘 올린 콘텐츠를 한 화면에</p>
+    <span class="stamp"><span class="dot"></span> 2026.11.30 (월) 21:40 기준</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 요약 -->
+  <div class="cards">
+    <div class="card">
+      <div class="label">운영 채널</div>
+      <div class="value info">6<small>곳</small></div>
+      <div class="note">블로그 · 티스토리 · 유튜브 · 인스타 · 스레드 · 클립</div>
+    </div>
+    <div class="card">
+      <div class="label">애드센스 심사</div>
+      <div class="value wait">6<small>일째</small></div>
+      <div class="note">상태 <b>Getting ready</b> · 색인 32/35편</div>
+    </div>
+    <div class="card">
+      <div class="label">체험단 발표 대기</div>
+      <div class="value info">3<small>곳</small></div>
+      <div class="note">링블 · 택배의여왕 · 서울오빠</div>
+    </div>
+    <div class="card">
+      <div class="label">오늘 발행</div>
+      <div class="value ok">7<small>건</small></div>
+      <div class="note">쇼츠 6 · 블로그 1 · 스레드 1 (3곳 동시 업로드)</div>
+    </div>
+  </div>
+
+  <!-- 탭 -->
+  <nav class="tabs" role="tablist" aria-label="현황판 카테고리">
+    <button class="tab" role="tab" aria-selected="true"  data-tab="all">전체</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="ch">채널 <span class="n">6</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="ct">콘텐츠 <span class="n">8</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="st">점검 <span class="n">2</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="rt">루틴 <span class="n">4</span></button>
+  </nav>
+
+  <!-- ── 전체 탭: 각 섹션 요약 ── -->
+  <section class="panel on" data-group="all">
+
+    <div class="sec">
+      <div class="sec-head"><h2><span class="bar"></span>운영 채널</h2><span class="hint">탭에서 전체 보기</span></div>
+      <div class="grid g3">
+        <a class="ch" href="https://blog.naver.com/1983chlguswjd" target="_blank" rel="noopener">
+          <span class="ico c-naver">N</span>
+          <span><span class="name">네이버 블로그 <span class="arw">↗</span></span><span class="role">주력 · 쇼핑커넥트 · 검색 유입</span></span>
+        </a>
+        <a class="ch" href="https://mystory47275.tistory.com" target="_blank" rel="noopener">
+          <span class="ico c-tistory">T</span>
+          <span><span class="name">티스토리 <span class="arw">↗</span></span><span class="role">애드센스 심사 중 · 35편</span></span>
+        </a>
+        <a class="ch" href="https://www.youtube.com/@육아리빙연구소" target="_blank" rel="noopener">
+          <span class="ico c-yt">▶</span>
+          <span><span class="name">유튜브 <span class="arw">↗</span></span><span class="role">쇼츠 업로드 채널</span></span>
+        </a>
+        <a class="ch" href="https://www.instagram.com/yugariving_lab/" target="_blank" rel="noopener">
+          <span class="ico c-ig">◎</span>
+          <span><span class="name">인스타그램 <span class="arw">↗</span></span><span class="role">릴스 · 피드</span></span>
+        </a>
+        <a class="ch" href="https://www.threads.com/@kuuuu_1104" target="_blank" rel="noopener">
+          <span class="ico c-th">@</span>
+          <span><span class="name">스레드 <span class="arw">↗</span></span><span class="role">쿠파스 · 일상 글</span></span>
+        </a>
+        <a class="ch" href="https://clip.naver.com/@1983chlguswjd" target="_blank" rel="noopener">
+          <span class="ico c-clip">C</span>
+          <span><span class="name">네이버 클립 <span class="arw">↗</span></span><span class="role">숏폼 · 네이버 노출</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2><span class="bar"></span>최근 발행 콘텐츠</h2><span class="hint">11/29 – 11/30</span></div>
+      <div class="list">
+        <div class="row">
+          <span class="date">11/30<b>쇼츠</b></span>
+          <span class="body"><span class="title">침대 프레임 쇼츠</span>
+            <span class="chips">
+              <a class="chip yt" href="https://youtube.com/shorts/L0Xx3mCmzVw" target="_blank" rel="noopener"><span class="k"></span>유튜브</a>
+              <a class="chip clip" href="https://naver.me/GGG27rjI" target="_blank" rel="noopener"><span class="k"></span>클립</a>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="date">11/30<b>스레드</b></span>
+          <span class="body"><span class="title">화장대 이야기</span>
+            <span class="chips">
+              <a class="chip th" href="https://www.threads.com/@kuuuu_1104/post/DgXQ-ffkhp5" target="_blank" rel="noopener"><span class="k"></span>스레드 원문</a>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="date">11/30<b>블로그</b></span>
+          <span class="body"><span class="title">코스트코 할인 · 크리스마스</span>
+            <span class="chips">
+              <a class="chip naver" href="https://blog.naver.com/1983chlguswjd/224498573264" target="_blank" rel="noopener"><span class="k"></span>블로그</a>
+              <a class="chip clip" href="https://naver.me/Fx26966p" target="_blank" rel="noopener"><span class="k"></span>클립</a>
+              <a class="chip yt" href="https://youtube.com/shorts/rz3b51EqgZA" target="_blank" rel="noopener"><span class="k"></span>유튜브</a>
+              <a class="chip ig" href="https://www.instagram.com/p/DgXIE5DxFPd/" target="_blank" rel="noopener"><span class="k"></span>인스타</a>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="date">11/30<b>쇼츠</b></span>
+          <span class="body"><span class="title">아기목욕타올 v2</span>
+            <span class="chips">
+              <a class="chip clip" href="https://naver.me/GP2bvRfv" target="_blank" rel="noopener"><span class="k"></span>클립</a>
+              <a class="chip yt" href="https://youtube.com/shorts/vSqgx7gP0lk" target="_blank" rel="noopener"><span class="k"></span>유튜브</a>
+              <a class="chip ig" href="https://www.instagram.com/reel/DgW34Asxwmb/" target="_blank" rel="noopener"><span class="k"></span>인스타</a>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="date">11/30<b>쇼츠</b></span>
+          <span class="body"><span class="title">JMW 드라이기 v2</span>
+            <span class="chips">
+              <a class="chip clip" href="https://naver.me/5K6Wlgya" target="_blank" rel="noopener"><span class="k"></span>클립</a>
+              <a class="chip yt" href="https://youtube.com/shorts/ov67EwDGlq0" target="_blank" rel="noopener"><span class="k"></span>유튜브</a>
+              <a class="chip ig" href="https://www.instagram.com/p/DgWPHk7x_aX/" target="_blank" rel="noopener"><span class="k"></span>인스타</a>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="date">11/30<b>쇼츠</b></span>
+          <span class="body"><span class="title">침구청소기 02</span>
+            <span class="chips">
+              <a class="chip clip" href="https://naver.me/xZKnmU1q" target="_blank" rel="noopener"><span class="k"></span>클립</a>
+              <a class="chip yt" href="https://youtube.com/shorts/iSNEDlpzoMI" target="_blank" rel="noopener"><span class="k"></span>유튜브</a>
+              <a class="chip ig" href="https://www.instagram.com/p/DgVvHpHx2w_/" target="_blank" rel="noopener"><span class="k"></span>인스타</a>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="date">11/30<b>쇼츠</b></span>
+          <span class="body"><span class="title">탄소매트 01</span>
+            <span class="chips">
+              <a class="chip clip" href="https://naver.me/xKycIbzb" target="_blank" rel="noopener"><span class="k"></span>클립</a>
+              <a class="chip yt" href="https://youtube.com/shorts/ULSkG27C5qc" target="_blank" rel="noopener"><span class="k"></span>유튜브</a>
+              <a class="chip ig" href="https://www.instagram.com/p/DgVtt7-RC-F/" target="_blank" rel="noopener"><span class="k"></span>인스타</a>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="date">11/29<b>쇼츠</b></span>
+          <span class="body"><span class="title">공기청정기 12탄</span>
+            <span class="chips">
+              <a class="chip clip" href="https://naver.me/5YopYGCM" target="_blank" rel="noopener"><span class="k"></span>클립</a>
+              <a class="chip yt" href="https://youtube.com/shorts/8F0qAw7M6u8" target="_blank" rel="noopener"><span class="k"></span>유튜브</a>
+              <a class="chip ig" href="https://www.instagram.com/yugariving_lab/reel/DgUMnGrRDNU/" target="_blank" rel="noopener"><span class="k"></span>인스타</a>
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2><span class="bar"></span>점검 현황</h2><span class="hint">다음 점검 12/01</span></div>
+      <div class="grid g2">
+        <div class="panelbox">
+          <h3>티스토리 애드센스 <span class="badge b-wait">심사 중</span></h3>
+          <p class="hint">11/25 신청 · 심사 6일째 <b>Getting ready</b></p>
+          <div class="prog">
+            <div class="top"><span>서치콘솔 색인</span><span>32 / 35편 · 91%</span></div>
+            <div class="track"><div class="fill" style="width:91%"></div></div>
+          </div>
+          <div class="kv"><span class="k">다음 점검</span><span class="v">12/01 10:00 <small>매일 자동 확인</small></span></div>
+        </div>
+        <div class="panelbox">
+          <h3>체험단 · 기자단 <span class="badge b-info">배송형 전용</span></h3>
+          <p class="hint">11개 플랫폼 운영 · 방문형은 신청하지 않음</p>
+          <div class="kv"><span class="k">대기 ①링블 월패드</span><span class="v">3 / 11</span></div>
+          <div class="kv"><span class="k">대기 ②택배의여왕</span><span class="v">6건</span></div>
+          <div class="kv"><span class="k">대기 ③서울오빠</span><span class="v">2건</span></div>
+          <div class="kv"><span class="k">다음 확인</span><span class="v">12/01 18:00</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2><span class="bar"></span>정기 루틴</h2><span class="hint">활성 4 · 일시정지 4</span></div>
+      <div class="list">
+        <div class="rt"><span class="time">10:00</span><span><span class="t">애드센스 승인 · 색인 점검</span><span class="d">매일 · 티스토리 + 서치콘솔</span></span></div>
+        <div class="rt"><span class="time">10:30</span><span><span class="t">네이버페이 포인트 적립</span><span class="d">매일 · 소액 적립</span></span></div>
+        <div class="rt"><span class="time">10:45</span><span><span class="t">헤이폴 적립</span><span class="d">매일 · 소액 적립</span></span></div>
+        <div class="rt"><span class="time">18:00</span><span><span class="t">체험단 · 기자단 발표 확인</span><span class="d">매일 · 11개 플랫폼</span></span></div>
+        <div class="rt"><span class="time off">중지</span><span><span class="t">블로그 자동발행</span><span class="d">네이버 임시저장 · 티스토리 06:00 발행 — 재개 대기</span></span></div>
+        <div class="rt"><span class="time off">중지</span><span><span class="t">스레드 정기 글</span><span class="d">쿠파스 정기 루틴 — 재개 대기</span></span></div>
+        <div class="rt"><span class="time off">중지</span><span><span class="t">쇼츠 3편 순차 업로드</span><span class="d">예약 업로드 — 지시 시 수동 제작·업로드</span></span></div>
+        <div class="rt"><span class="time off">중지</span><span><span class="t">부계정 · 크리에이터샵 루틴</span><span class="d">부계정 3회 발행 · 샵 홍보 — 재개 대기</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 채널 ── -->
+  <section class="panel" data-group="ch">
+    <div class="sec">
+      <div class="sec-head"><h2><span class="bar"></span>운영 채널 6곳</h2><span class="hint">카드를 누르면 바로 이동</span></div>
+      <div class="grid g2">
+        <a class="ch" href="https://blog.naver.com/1983chlguswjd" target="_blank" rel="noopener">
+          <span class="ico c-naver">N</span>
+          <span><span class="name">네이버 블로그 <span class="arw">↗</span></span>
+          <span class="role">주력 채널 · 육아·리빙 · 쇼핑커넥트</span>
+          <span class="url">blog.naver.com/1983chlguswjd</span></span>
+        </a>
+        <a class="ch" href="https://mystory47275.tistory.com" target="_blank" rel="noopener">
+          <span class="ico c-tistory">T</span>
+          <span><span class="name">티스토리 <span class="arw">↗</span></span>
+          <span class="role">애드센스 심사 중 · 전체 35편</span>
+          <span class="url">mystory47275.tistory.com</span></span>
+        </a>
+        <a class="ch" href="https://www.youtube.com/@육아리빙연구소" target="_blank" rel="noopener">
+          <span class="ico c-yt">▶</span>
+          <span><span class="name">유튜브 <span class="arw">↗</span></span>
+          <span class="role">쇼츠 업로드 · 매 편 3곳 동시</span>
+          <span class="url">youtube.com/@육아리빙연구소</span></span>
+        </a>
+        <a class="ch" href="https://www.instagram.com/yugariving_lab/" target="_blank" rel="noopener">
+          <span class="ico c-ig">◎</span>
+          <span><span class="name">인스타그램 <span class="arw">↗</span></span>
+          <span class="role">릴스 · 피드 · 숏폼 확산</span>
+          <span class="url">instagram.com/yugariving_lab</span></span>
+        </a>
+        <a class="ch" href="https://www.threads.com/@kuuuu_1104" target="_blank" rel="noopener">
+          <span class="ico c-th">@</span>
+          <span><span class="name">스레드 <span class="arw">↗</span></span>
+          <span class="role">일상·리빙 글 · 쿠파스</span>
+          <span class="url">threads.com/@kuuuu_1104</span></span>
+        </a>
+        <a class="ch" href="https://clip.naver.com/@1983chlguswjd" target="_blank" rel="noopener">
+          <span class="ico c-clip">C</span>
+          <span><span class="name">네이버 클립 <span class="arw">↗</span></span>
+          <span class="role">숏폼 · 네이버 검색 노출</span>
+          <span class="url">clip.naver.com/@1983chlguswjd</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 콘텐츠 ── -->
+  <section class="panel" data-group="ct">
+    <div class="sec">
+      <div class="sec-head"><h2><span class="bar"></span>최근 발행 콘텐츠</h2><span class="hint">11/29 – 11/30 · 8건</span></div>
+      <div class="list">
+        <div class="row">
+          <span class="date">11/30<b>쇼츠</b></span>
+          <span class="body"><span class="title">침대 프레임 쇼츠</span>
+            <span class="chips">
+              <a class="chip yt" href="https://youtube.com/shorts/L0Xx3mCmzVw" target="_blank" rel="noopener"><span class="k"></span>유튜브</a>
+              <a class="chip clip" href="https://naver.me/GGG27rjI" target="_blank" rel="noopener"><span class="k"></span>클립</a>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="date">11/30<b>스레드</b></span>
+          <span class="body"><span class="title">화장대 이야기</span>
+            <span class="chips">
+              <a class="chip th" href="https://www.threads.com/@kuuuu_1104/post/DgXQ-ffkhp5" target="_blank" rel="noopener"><span class="k"></span>스레드 원문</a>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="date">11/30<b>블로그</b></span>
+          <span class="body"><span class="title">코스트코 할인 · 크리스마스</span>
+            <span class="chips">
+              <a class="chip naver" href="https://blog.naver.com/1983chlguswjd/224498573264" target="_blank" rel="noopener"><span class="k"></span>블로그</a>
+              <a class="chip clip" href="https://naver.me/Fx26966p" target="_blank" rel="noopener"><span class="k"></span>클립</a>
+              <a class="chip yt" href="https://youtube.com/shorts/rz3b51EqgZA" target="_blank" rel="noopener"><span class="k"></span>유튜브</a>
+              <a class="chip ig" href="https://www.instagram.com/p/DgXIE5DxFPd/" target="_blank" rel="noopener"><span class="k"></span>인스타</a>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="date">11/30<b>쇼츠</b></span>
+          <span class="body"><span class="title">아기목욕타올 v2</span>
+            <span class="chips">
+              <a class="chip clip" href="https://naver.me/GP2bvRfv" target="_blank" rel="noopener"><span class="k"></span>클립</a>
+              <a class="chip yt" href="https://youtube.com/shorts/vSqgx7gP0lk" target="_blank" rel="noopener"><span class="k"></span>유튜브</a>
+              <a class="chip ig" href="https://www.instagram.com/reel/DgW34Asxwmb/" target="_blank" rel="noopener"><span class="k"></span>인스타</a>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="date">11/30<b>쇼츠</b></span>
+          <span class="body"><span class="title">JMW 드라이기 v2</span>
+            <span class="chips">
+              <a class="chip clip" href="https://naver.me/5K6Wlgya" target="_blank" rel="noopener"><span class="k"></span>클립</a>
+              <a class="chip yt" href="https://youtube.com/shorts/ov67EwDGlq0" target="_blank" rel="noopener"><span class="k"></span>유튜브</a>
+              <a class="chip ig" href="https://www.instagram.com/p/DgWPHk7x_aX/" target="_blank" rel="noopener"><span class="k"></span>인스타</a>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="date">11/30<b>쇼츠</b></span>
+          <span class="body"><span class="title">침구청소기 02</span>
+            <span class="chips">
+              <a class="chip clip" href="https://naver.me/xZKnmU1q" target="_blank" rel="noopener"><span class="k"></span>클립</a>
+              <a class="chip yt" href="https://youtube.com/shorts/iSNEDlpzoMI" target="_blank" rel="noopener"><span class="k"></span>유튜브</a>
+              <a class="chip ig" href="https://www.instagram.com/p/DgVvHpHx2w_/" target="_blank" rel="noopener"><span class="k"></span>인스타</a>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="date">11/30<b>쇼츠</b></span>
+          <span class="body"><span class="title">탄소매트 01</span>
+            <span class="chips">
+              <a class="chip clip" href="https://naver.me/xKycIbzb" target="_blank" rel="noopener"><span class="k"></span>클립</a>
+              <a class="chip yt" href="https://youtube.com/shorts/ULSkG27C5qc" target="_blank" rel="noopener"><span class="k"></span>유튜브</a>
+              <a class="chip ig" href="https://www.instagram.com/p/DgVtt7-RC-F/" target="_blank" rel="noopener"><span class="k"></span>인스타</a>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="date">11/29<b>쇼츠</b></span>
+          <span class="body"><span class="title">공기청정기 12탄</span>
+            <span class="chips">
+              <a class="chip clip" href="https://naver.me/5YopYGCM" target="_blank" rel="noopener"><span class="k"></span>클립</a>
+              <a class="chip yt" href="https://youtube.com/shorts/8F0qAw7M6u8" target="_blank" rel="noopener"><span class="k"></span>유튜브</a>
+              <a class="chip ig" href="https://www.instagram.com/yugariving_lab/reel/DgUMnGrRDNU/" target="_blank" rel="noopener"><span class="k"></span>인스타</a>
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 점검 ── -->
+  <section class="panel" data-group="st">
+    <div class="sec">
+      <div class="sec-head"><h2><span class="bar"></span>티스토리 애드센스</h2><span class="hint">11/25 신청</span></div>
+      <div class="panelbox">
+        <h3>심사 상태 <span class="badge b-wait">Getting ready</span></h3>
+        <p class="hint">신청 후 6일째 · 승인은 보통 1~2주(길면 2~4주)</p>
+        <div class="prog">
+          <div class="top"><span>서치콘솔 색인 완료</span><span>32 / 35편 · 91%</span></div>
+          <div class="track"><div class="fill" style="width:91%"></div></div>
+        </div>
+        <div class="kv"><span class="k">전체 발행</span><span class="v">35편 <small>티스토리</small></span></div>
+        <div class="kv"><span class="k">색인 요청</span><span class="v">매일 신규 편 <small>서치콘솔</small></span></div>
+        <div class="kv"><span class="k">광고 설정</span><span class="v">전체 자동광고 + 본문 상·하단</span></div>
+        <div class="kv"><span class="k">다음 점검</span><span class="v">12/01 10:00</span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2><span class="bar"></span>체험단 · 기자단</h2><span class="hint">배송형 전용</span></div>
+      <div class="panelbox">
+        <h3>발표 대기 3곳 <span class="badge b-info">11개 플랫폼</span></h3>
+        <p class="hint">방문형은 당첨돼도 진행하지 않음 · 다음 확인 12/01 18:00</p>
+        <div class="kv"><span class="k">링블 — 월패드</span><span class="v">3 / 11 <small>신청 3건 중 대기</small></span></div>
+        <div class="kv"><span class="k">택배의여왕</span><span class="v">6건 대기</span></div>
+        <div class="kv"><span class="k">서울오빠</span><span class="v">2건 대기</span></div>
+        <div class="kv"><span class="k">운영 플랫폼</span><span class="v">11곳 <small>레뷰·브랜드커넥트·미블·리뷰노트·포포몬·링블·택배의여왕·클라우드리뷰·디너의여왕·스타일씨·서울오빠</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 루틴 ── -->
+  <section class="panel" data-group="rt">
+    <div class="sec">
+      <div class="sec-head"><h2><span class="bar"></span>활성 루틴</h2><span class="hint">매일 4건</span></div>
+      <div class="list">
+        <div class="rt"><span class="time">10:00</span><span><span class="t">애드센스 승인 · 색인 점검</span><span class="d">티스토리 애드센스 상태 + 서치콘솔 색인 확인</span></span></div>
+        <div class="rt"><span class="time">10:30</span><span><span class="t">네이버페이 포인트 적립</span><span class="d">소액 적립 루틴</span></span></div>
+        <div class="rt"><span class="time">10:45</span><span><span class="t">헤이폴 적립</span><span class="d">소액 적립 루틴</span></span></div>
+        <div class="rt"><span class="time">18:00</span><span><span class="t">체험단 · 기자단 발표 확인</span><span class="d">11개 플랫폼 신규 발표 · 당첨 확인</span></span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><h2><span class="bar"></span>일시정지</h2><span class="hint">재개 지시 대기</span></div>
+      <div class="list">
+        <div class="rt"><span class="time off">중지</span><span><span class="t">블로그 자동발행</span><span class="d">네이버 임시저장 · 티스토리 06:00 발행 중단</span></span></div>
+        <div class="rt"><span class="time off">중지</span><span><span class="t">스레드 정기 글</span><span class="d">쿠파스 정기 루틴 중단</span></span></div>
+        <div class="rt"><span class="time off">중지</span><span><span class="t">쇼츠 3편 순차 업로드</span><span class="d">예약 업로드 중단 · 지시 시 수동 제작</span></span></div>
+        <div class="rt"><span class="time off">중지</span><span><span class="t">부계정 · 크리에이터샵 루틴</span><span class="d">부계정 3회 발행 · 샵 홍보 중단</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    채널 · 콘텐츠 운영 현황판 · 2026.11.30 21:40 기준<br>
+    <span style="color:var(--ink3)">공개 페이지 — 개인정보와 수익·정산 정보는 담지 않았습니다.</span>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+    function select(name){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.tab === name)); });
+      panels.forEach(function(p){ p.classList.toggle('on', p.dataset.group === name); });
+      if (history.replaceState) {
+        var u = name === 'all' ? location.pathname + location.search : '#' + name;
+        history.replaceState(null, '', u);
+      }
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+    tabs.forEach(function(t){
+      t.addEventListener('click', function(){ select(t.dataset.tab); });
+    });
+    var h = (location.hash || '').replace('#','');
+    if (h && document.querySelector('.panel[data-group="'+h+'"]')) select(h);
+  })();
+</script>
+</body>
+</html>
