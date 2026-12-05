@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>태리네 살림육아 · 추천템 모음</title>
+  <meta name="description" content="태리네 살림육아 영상에서 소개한 실생활 육아·살림 추천템 모음" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --text: #1F1D1A;
+      --muted: #6E675F;
+      --line: #ECE5DC;
+      --accent: #FF6B35;
+      --accent-soft: #FFF1EB;
+      --badge: #FFD400;
+      --shadow: 0 6px 20px rgba(31, 29, 26, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: max(40px, env(safe-area-inset-bottom));
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 28px 16px 20px;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, #FFE4B5, #FFD1BA);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 4px 14px rgba(255, 107, 53, 0.16);
+      border: 3px solid #FFFFFF;
+    }
+    .hero h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 40px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+    .search-box::before {
+      content: "🔍";
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      opacity: .7;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 0 0 auto;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .tab.active {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .item {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .item:active {
+      transform: scale(0.985);
+    }
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .item-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .item-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--badge);
+      color: #1F1D1A;
+    }
+    .date {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .item-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .item-desc {
+      margin-top: 3px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .notice {
+      line-height: 1.5;
+      font-size: 11px;
+      color: #8A8279;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="avatar">🍼</div>
+      <h1>태리네 살림육아 추천템</h1>
+      <p>쇼츠에서 소개한 실생활 육아·살림템을 한곳에 모았어요</p>
+    </header>
+
+    <div class="search-box">
+      <input id="search" type="search" placeholder="상품명이나 키워드로 찾기 (예: 분유포트)" />
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="전체">전체</button>
+      <button class="tab" data-cat="외출·분유">외출·분유</button>
+      <button class="tab" data-cat="육아템">육아템</button>
+      <button class="tab" data-cat="생활·살림">생활·살림</button>
+    </div>
+
+    <main class="list" id="list"></main>
+
+    <footer class="footer">
+      <div class="socials">
+        <a class="social-btn" href="https://www.youtube.com/@taerineliving" target="_blank" rel="noopener">📺 유튜브</a>
+        <a class="social-btn" href="https://www.instagram.com/kuuuu_1104/" target="_blank" rel="noopener">📖 인스타툰</a>
+      </div>
+      <p class="notice">
+        이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로,<br />
+        구매 시 일정액의 수수료를 제공받을 수 있습니다.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: "20261205-kettle",
+        date: "2026.12.05",
+        category: "외출·분유",
+        icon: "🍼",
+        tag: "외출 필수",
+        title: "휴대용 무선 분유포트",
+        desc: "차 안에서도 45도 하루 종일 보온 · USB-C 충전 · 물통만 간편 세척",
+        url: "https://link.coupang.com/a/jezl4OlPqu"
+      }
+    ];
+
+    let activeCat = "전체";
+    let query = "";
+
+    const listEl = document.getElementById("list");
+    const searchEl = document.getElementById("search");
+    const tabsEl = document.getElementById("tabs");
+
+    function render() {
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = activeCat === "전체" || p.category === activeCat;
+        const q = query.trim().toLowerCase();
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="empty">조건에 맞는 추천템이 아직 없어요.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((p) => `
+        <a class="item" href="${p.url}" target="_blank" rel="noopener noreferrer">
+          <div class="item-top">
+            <div class="item-icon">${p.icon}</div>
+            <div class="item-body">
+              <div class="item-meta">
+                <span class="tag">${p.tag}</span>
+                <span class="date">${p.date} 소개</span>
+              </div>
+              <div class="item-title">${p.title}</div>
+              <div class="item-desc">${p.desc}</div>
+            </div>
+          </div>
+          <div class="cta">쿠팡에서 바로 보기 →</div>
+        </a>
+      `).join("");
+    }
+
+    tabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      render();
+    });
+
+    searchEl.addEventListener("input", (e) => {
+      query = e.target.value;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
