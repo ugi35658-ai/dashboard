@@ -134,6 +134,19 @@
     .item:active {
       transform: scale(0.985);
     }
+    .item-photo {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--accent-soft);
+    }
+    .item-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .item-top {
       display: flex;
       align-items: flex-start;
@@ -272,6 +285,17 @@
   <script>
     const PRODUCTS = [
       {
+        id: "20261215-micro-kickboard",
+        date: "2026.12.15",
+        category: "육아템",
+        icon: "🛴",
+        tag: "4살 첫 킥보드",
+        title: "마이크로킥보드 미니 폴더블 디럭스 LED",
+        desc: "1.9kg · 3세부터 25kg까지 · 원터치 접이식이라 차 트렁크에 쏙 · 밤엔 LED 바퀴가 반짝 · 핸들 높이 49~68cm",
+        image: "img/micro-kb-20261215.jpg",
+        url: "https://link.coupang.com/a/jvbPSjkAX6"
+      },
+      {
         id: "20261214-blanc101",
         date: "2026.12.14",
         category: "생활·살림",
@@ -335,6 +359,7 @@
 
       listEl.innerHTML = filtered.map((p) => `
         <a class="item" href="${p.url}" target="_blank" rel="noopener noreferrer">
+          ${p.image ? `<div class="item-photo"><img src="${p.image}" alt="${p.title}" loading="lazy" /></div>` : ""}
           <div class="item-top">
             <div class="item-icon">${p.icon}</div>
             <div class="item-body">
